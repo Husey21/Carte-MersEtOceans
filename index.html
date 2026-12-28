@@ -1,0 +1,775 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#071522">
+<title>Mers & Océans — Terminale</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&display=swap');
+
+:root{
+ --bg:#061522;--bg2:#091e30;--glass:rgba(17,42,61,.65);
+ --line:rgba(176,220,245,.14);--cyan:#62e5f5;
+ --blue:#2588c9;--white:#edf8ff;--muted:#9bb2c5;
+ --green:#52e0a0;--red:#ff667d;
+ --radius:22px;--shadow:0 20px 70px rgba(0,0,0,.3);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-snap-type:y proximity}
+body{background:var(--bg);color:var(--white);font-family:'DM Sans',sans-serif;overflow-x:hidden}
+h1,h2,h3,.brand{font-family:Outfit,sans-serif}
+button{font:inherit;cursor:pointer}
+a{color:inherit;text-decoration:none}
+button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--cyan);outline-offset:4px}
+::selection{background:#45c7dc;color:#061522}
+#particles{position:fixed;inset:0;pointer-events:none;z-index:-1;opacity:.5}
+nav{
+ position:fixed;z-index:20;top:15px;left:50%;transform:translateX(-50%);
+ width:min(1100px,94%);padding:12px 20px;border:1px solid var(--line);
+ border-radius:18px;background:rgba(6,21,34,.72);backdrop-filter:blur(20px);
+ display:flex;align-items:center;justify-content:space-between;
+ box-shadow:0 8px 40px #0003
+}
+.brand{font-size:17px;font-weight:800;letter-spacing:-.5px}
+.brand span{color:var(--cyan)}
+.navlinks{display:flex;gap:22px;align-items:center}
+.navlinks a{font-size:12px;color:var(--muted);transition:.2s}
+.navlinks a:hover{color:var(--cyan)}
+.nav-cta,.primary{
+ border:0;border-radius:12px;padding:12px 19px;
+ color:#041723;background:linear-gradient(120deg,#78f0f3,#58b9ed);
+ font-weight:800;transition:.25s;box-shadow:0 5px 25px #45c7dc30
+}
+.primary:hover,.nav-cta:hover{transform:translateY(-3px);filter:brightness(1.1)}
+.secondary{background:rgba(255,255,255,.06);color:var(--white);border:1px solid var(--line);border-radius:12px;padding:11px 17px}
+section{min-height:100vh;padding:115px max(5%,calc((100vw - 1200px)/2)) 80px;position:relative;scroll-snap-align:start}
+.hero{min-height:100vh;display:flex;align-items:center;justify-content:center;text-align:center;overflow:hidden;padding-top:100px}
+.hero:before{
+ content:"";position:absolute;width:900px;height:900px;left:50%;top:48%;
+ transform:translate(-50%,-50%);border-radius:50%;
+ background:radial-gradient(circle,#12658a38 0%,#0878a01c 35%,transparent 68%);
+ animation:pulse 8s ease-in-out infinite
+}
+@keyframes pulse{50%{transform:translate(-50%,-50%) scale(1.15);opacity:.6}}
+.hero-content{position:relative;max-width:950px}
+.eyebrow{display:inline-flex;gap:9px;align-items:center;padding:9px 14px;border:1px solid #6be2ef3a;background:#5bd7ef0b;border-radius:50px;color:var(--cyan);font-size:11px;letter-spacing:2px;text-transform:uppercase;margin-bottom:28px}
+.dot{width:7px;height:7px;background:var(--cyan);border-radius:50%;box-shadow:0 0 15px var(--cyan)}
+h1{font-size:clamp(43px,7vw,85px);line-height:1.04;letter-spacing:-4px;margin-bottom:25px}
+.gradient{background:linear-gradient(120deg,#fff 15%,#81e8f4 55%,#6aa8ee);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{color:var(--muted);font-size:clamp(14px,2vw,18px);line-height:1.8;max-width:720px;margin:auto}
+.problem{margin:28px auto 35px;padding:18px 22px;max-width:680px;background:rgba(255,255,255,.045);border:1px solid var(--line);border-radius:16px;backdrop-filter:blur(15px);font-size:15px}
+.problem strong{color:var(--cyan)}
+.hero-buttons{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.scrollhint{margin-top:65px;color:#66869c;font-size:10px;letter-spacing:2px;text-transform:uppercase}
+.scrollhint span{display:block;font-size:20px;margin-top:8px;animation:down 1.5s infinite}
+@keyframes down{50%{transform:translateY(7px)}}
+.section-head{margin-bottom:35px}
+.kicker{font-size:11px;letter-spacing:2px;color:var(--cyan);text-transform:uppercase;font-weight:700;margin-bottom:12px}
+h2{font-size:clamp(32px,5vw,49px);letter-spacing:-1.8px;margin-bottom:12px}
+.section-head p{color:var(--muted);line-height:1.7;max-width:750px;font-size:14px}
+.glass{background:var(--glass);border:1px solid var(--line);backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);border-radius:var(--radius);box-shadow:var(--shadow)}
+.map-shell{padding:12px;overflow:hidden}
+.map-top{display:flex;justify-content:space-between;align-items:center;gap:15px;padding:12px 13px 17px;flex-wrap:wrap}
+.map-top h3{font-size:17px}
+.map-top small{color:var(--muted);font-size:11px}
+.map-controls{display:flex;gap:8px;flex-wrap:wrap}
+.map-controls button,.tab{
+ border:1px solid var(--line);background:#ffffff08;color:var(--muted);
+ padding:9px 13px;border-radius:10px;font-size:11px;transition:.2s
+}
+.map-controls button:hover,.tab.active{color:var(--cyan);background:#42c7e917;border-color:#5bd8ed65}
+.map-viewport{position:relative;overflow:hidden;border-radius:17px;background:#082238;border:1px solid #9edcf018}
+#worldMap{width:100%;height:auto;display:block;min-height:300px}
+.ocean{fill:url(#ocean);stroke:#72b9d1;stroke-opacity:.18;stroke-width:1}
+.land{fill:#b9d0ce;stroke:#e0f0eb;stroke-width:1.4;stroke-linejoin:round;filter:url(#landShadow)}
+.land2{fill:#a8c7c2;stroke:#d9ebe4;stroke-width:1.2}
+.gridline{stroke:#8cc9df;stroke-opacity:.12;stroke-width:.7;fill:none}
+.route{fill:none;stroke:#56d9ef;stroke-width:1.8;stroke-dasharray:6 8;opacity:.7;animation:flow 18s linear infinite}
+.route.major{stroke:#a2e8fa;stroke-width:2.5;opacity:.9}
+@keyframes flow{to{stroke-dashoffset:-280}}
+.port{cursor:pointer;transition:opacity .3s}
+.port circle{fill:#0c334b;stroke:#6be8f6;stroke-width:2.5;transition:.25s}
+.port text{font-size:10px;fill:white;font-weight:800;text-anchor:middle;dominant-baseline:central;pointer-events:none}
+.port:hover circle,.port.selected circle{fill:#55d9e8;stroke:white;stroke-width:3;r:13}
+.port:hover text,.port.selected text{fill:#082033}
+.strait{cursor:pointer}
+.strait circle{fill:#f4bd72;stroke:#fff2ce;stroke-width:2}
+.strait text{font-size:10px;fill:#fff;font-weight:700;paint-order:stroke;stroke:#09263c;stroke-width:3px}
+.map-tooltip{
+ position:absolute;display:none;z-index:5;pointer-events:none;
+ padding:13px 16px;min-width:200px;max-width:270px;
+ background:rgba(5,24,39,.94);border:1px solid #6bd8ec66;
+ border-radius:14px;box-shadow:0 12px 40px #0007;
+ backdrop-filter:blur(20px);font-size:12px
+}
+.map-tooltip strong{display:block;color:var(--cyan);font-size:14px;margin-bottom:4px}
+.map-tooltip span{display:block;color:#b5c8d6;line-height:1.5}
+.map-bottom{display:grid;grid-template-columns:1.4fr 1fr;gap:12px;margin-top:12px}
+.tabs{display:flex;flex-wrap:wrap;gap:7px;padding:13px}
+.map-info{padding:17px;min-height:105px}
+.map-info h4{font-family:Outfit;color:var(--cyan);margin-bottom:7px}
+.map-info p{font-size:12px;color:var(--muted);line-height:1.7}
+.legend{display:flex;gap:15px;flex-wrap:wrap;padding:14px 5px 3px;color:var(--muted);font-size:10px}
+.legend i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px}
+.training{margin-top:16px;padding:20px}
+.training-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.training h3{font-size:16px}
+.training p{font-size:12px;color:var(--muted);margin:7px 0 14px}
+.dragbank{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+.drag-label{padding:9px 13px;background:#173c54;border:1px solid #5b9eb6;border-radius:9px;font-size:11px;cursor:grab;user-select:none}
+.drag-label.used{opacity:.3}
+.drop-list{display:flex;gap:7px;flex-wrap:wrap}
+.drop-slot{min-width:105px;min-height:40px;padding:9px;border:1px dashed #7ca8ba;border-radius:9px;font-size:11px;color:#94aabb;text-align:center}
+.drop-slot.over{border-color:var(--cyan);background:#5ad8ed18}
+.drop-slot.correct{background:#31c68a22;border-color:var(--green);color:var(--green)}
+.drop-slot.wrong{background:#ff667d20;border-color:var(--red);color:var(--red)}
+.course-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:17px}
+.course-card{padding:25px;position:relative;overflow:hidden;transition:.3s}
+.course-card:hover{transform:translateY(-5px);border-color:#69d7ed55}
+.course-icon{width:43px;height:43px;display:grid;place-items:center;border-radius:13px;background:#43c9e91b;color:var(--cyan);font-size:20px;margin-bottom:18px}
+.course-card h3{font-size:19px;margin-bottom:10px}
+.course-card p,.course-card li{font-size:13px;color:var(--muted);line-height:1.8}
+.course-card ul{padding-left:17px;margin-top:8px}
+.number{font-family:Outfit;font-size:36px;font-weight:800;color:var(--cyan);margin:5px 0}
+.tag{display:inline-block;border:1px solid #5bd6ed42;background:#54d9ed12;padding:5px 9px;border-radius:7px;color:var(--cyan);font-size:10px;margin:5px 4px 0 0}
+.accordion{margin-top:13px}
+.acc-btn{width:100%;text-align:left;background:#ffffff08;color:var(--white);border:1px solid var(--line);padding:14px;border-radius:12px;display:flex;justify-content:space-between}
+.acc-content{display:none;padding:14px;color:var(--muted);font-size:13px;line-height:1.8}
+.acc-content.open{display:block}
+.quiz-layout{display:grid;grid-template-columns:1fr 240px;gap:20px;align-items:start}
+.quiz-card{padding:27px}
+.quiz-meta{display:flex;justify-content:space-between;color:var(--muted);font-size:11px;margin-bottom:17px}
+.progress{height:5px;background:#ffffff12;border-radius:10px;overflow:hidden;margin-bottom:25px}
+.progress-fill{height:100%;width:0;background:linear-gradient(90deg,#43c8e9,#73edc4);transition:width .4s}
+.question{font-family:Outfit;font-size:23px;line-height:1.4;margin-bottom:22px}
+.answers{display:grid;gap:10px}
+.answer{width:100%;text-align:left;background:#ffffff08;border:1px solid var(--line);border-radius:12px;padding:15px;color:var(--white);font-size:13px;transition:.2s}
+.answer:hover:not(:disabled){background:#51c9e915;border-color:#63d6ec}
+.answer.correct{border-color:var(--green);background:#45d99b18;color:#8ef0c2}
+.answer.incorrect{border-color:var(--red);background:#ff667d18;animation:shake .3s}
+@keyframes shake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.feedback{margin-top:17px;padding:14px;border-radius:12px;background:#ffffff08;color:var(--muted);font-size:12px;line-height:1.7;display:none}
+.feedback.show{display:block}
+.feedback strong{color:var(--cyan)}
+.quiz-side{padding:20px;position:sticky;top:100px}
+.score-big{font-family:Outfit;font-size:42px;color:var(--cyan);font-weight:800}
+.quiz-side p{font-size:11px;color:var(--muted);margin:5px 0 20px}
+.stat-line{display:flex;justify-content:space-between;padding:11px 0;border-top:1px solid var(--line);font-size:11px}
+.stat-line strong{color:var(--white)}
+.quiz-actions{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:20px;flex-wrap:wrap}
+.flash-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.flashcard{height:190px;perspective:1000px;cursor:pointer}
+.flash-inner{height:100%;position:relative;transform-style:preserve-3d;transition:transform .65s cubic-bezier(.2,.8,.2,1)}
+.flashcard.flipped .flash-inner{transform:rotateY(180deg)}
+.flash-face{position:absolute;inset:0;backface-visibility:hidden;border-radius:19px;border:1px solid var(--line);background:linear-gradient(145deg,#15364b,#0c2337);display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:20px;box-shadow:var(--shadow)}
+.flash-face.back{transform:rotateY(180deg);background:linear-gradient(145deg,#123b48,#102a40)}
+.flash-face strong{font-family:Outfit;font-size:19px;color:var(--cyan)}
+.flash-face p{font-size:12px;line-height:1.7;color:var(--muted);margin-top:12px}
+.flash-face small{font-size:9px;color:#718ea2;margin-top:16px;letter-spacing:1px;text-transform:uppercase}
+footer{padding:35px 5%;border-top:1px solid var(--line);background:#04111d;display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap}
+footer p{font-size:11px;color:var(--muted)}
+.reveal{opacity:0;transform:translateY(25px);transition:opacity .7s,transform .7s}
+.reveal.visible{opacity:1;transform:none}
+.mobile-menu{display:none}
+@media(max-width:800px){
+ .navlinks{display:none}.mobile-menu{display:block}
+ section{padding:105px 5% 60px}
+ .map-bottom{grid-template-columns:1fr}
+ .quiz-layout{grid-template-columns:1fr}
+ .quiz-side{position:static;display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+ .quiz-side>p{display:none}
+ .course-grid{grid-template-columns:1fr}
+ .flash-grid{grid-template-columns:repeat(2,1fr)}
+ h1{letter-spacing:-2px}
+}
+@media(max-width:480px){
+ .flash-grid{grid-template-columns:1fr}
+ .flashcard{height:165px}
+ .map-top{align-items:flex-start}
+ .map-viewport{overflow-x:auto}
+ #worldMap{min-width:650px}
+ .quiz-card{padding:18px}
+ .question{font-size:19px}
+}
+@media(prefers-reduced-motion:reduce){
+ *,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+}
+@media print{
+ @page{size:A4 landscape;margin:8mm}
+ body{background:white!important;color:#111!important}
+ nav,.hero,.section-head,.map-controls,.tabs,.map-info,.training,footer,.legend{display:none!important}
+ section{padding:0!important;min-height:0!important}
+ #carte{display:block!important}
+ .map-shell{background:white!important;border:0!important;box-shadow:none!important;padding:0}
+ .map-viewport{background:white!important;border:1px solid #555}
+ #worldMap{width:100%;height:auto}
+ .ocean{fill:white!important;stroke:#222!important}
+ .land,.land2{fill:#dedede!important;stroke:#222!important;filter:none!important}
+ .gridline{stroke:#bbb!important;stroke-opacity:.5!important}
+ .route{stroke:#111!important;stroke-width:1.3!important;opacity:1!important;animation:none!important}
+ .port circle{fill:white!important;stroke:#111!important}
+ .port text{fill:#111!important}
+ .strait{display:none!important}
+}
+</style>
+</head>
+<body>
+<canvas id="particles"></canvas>
+
+<nav>
+ <a href="#accueil" class="brand">OCEAN<span>•</span>STUDY</a>
+ <div class="navlinks">
+  <a href="#carte">Carte interactive</a>
+  <a href="#cours">Cours</a>
+  <a href="#quiz">QCM</a>
+  <a href="#glossaire">Glossaire</a>
+ </div>
+ <a class="nav-cta" href="#carte">Explorer ↗</a>
+ <a class="mobile-menu" href="#carte">☰</a>
+</nav>
+
+<section class="hero" id="accueil">
+ <div class="hero-content">
+  <div class="eyebrow"><span class="dot"></span> Géographie · Terminale · Chapitre 01</div>
+  <h1><span class="gradient">Mers & Océans</span><br>au cœur de la mondialisation</h1>
+  <p>Comprendre les grandes routes maritimes, les puissances portuaires et les flux qui structurent notre planète.</p>
+  <div class="problem"><strong>Problématique</strong><br>En quoi la mondialisation est-elle porteuse de la maritimisation des économies ?</div>
+  <div class="hero-buttons">
+   <a class="primary" href="#carte">Commencer l'exploration →</a>
+   <a class="secondary" href="#cours">Accéder au cours</a>
+  </div>
+  <div class="scrollhint">Faire défiler pour découvrir <span>⌄</span></div>
+ </div>
+</section>
+
+<section id="carte">
+ <div class="section-head reveal">
+  <div class="kicker">01 — Cartographie interactive</div>
+  <h2>La planète des <span class="gradient">échanges maritimes</span></h2>
+  <p>Explore les grands ports mondiaux, les détroits stratégiques et les routes qui relient les principaux pôles économiques. Clique sur les points pour découvrir leurs caractéristiques.</p>
+ </div>
+ <div class="map-shell glass reveal">
+  <div class="map-top">
+   <div><h3>Atlas mondial des flux maritimes</h3><small>Projection mondiale simplifiée · Coordonnées géographiques approximatives</small></div>
+   <div class="map-controls">
+    <button onclick="toggleRoutes()">⇄ Routes</button>
+    <button onclick="window.print()">▤ Imprimer la carte</button>
+   </div>
+  </div>
+  <div class="map-viewport" id="mapViewport">
+   <svg id="worldMap" viewBox="0 0 1000 510" role="img" aria-label="Carte du monde avec ports et routes maritimes">
+    <defs>
+     <linearGradient id="ocean" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0b3854"/><stop offset=".5" stop-color="#092b46"/><stop offset="1" stop-color="#061b31"/>
+     </linearGradient>
+     <filter id="landShadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="3" result="blur"/>
+      <feOffset dy="3" result="offset"/>
+      <feComponentTransfer><feFuncA type="linear" slope=".25"/></feComponentTransfer>
+      <feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge>
+     </filter>
+     <pattern id="dots" width="7" height="7" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".7" fill="#b4e1e9" opacity=".12"/></pattern>
+    </defs>
+    <rect width="1000" height="510" fill="url(#ocean)"/>
+    <rect width="1000" height="510" fill="url(#dots)"/>
+    <g class="gridline">
+     <path d="M0 85H1000 M0 170H1000 M0 255H1000 M0 340H1000 M0 425H1000"/>
+     <path d="M125 0V510 M250 0V510 M375 0V510 M500 0V510 M625 0V510 M750 0V510 M875 0V510"/>
+     <ellipse cx="500" cy="255" rx="480" ry="220" />
+    </g>
+
+    <!-- Amérique du Nord -->
+    <path class="land" d="M45 75 L70 55 105 45 132 30 166 38 183 55 215 57 239 77 259 87 270 109 250 128 232 139 224 160 204 168 190 185 177 208 160 219 148 246 135 252 126 237 111 226 104 206 85 194 76 170 57 155 43 130 34 104Z"/>
+    <path class="land2" d="M200 205 L215 190 235 194 245 207 239 220 225 226 216 242 205 232Z"/>
+    <!-- Groenland -->
+    <path class="land" d="M270 25 L305 12 335 25 341 49 322 71 292 69 276 52Z"/>
+    <!-- Amérique centrale -->
+    <path class="land" d="M207 224 L225 222 237 233 249 245 263 249 270 261 263 270 251 263 239 254 225 248 214 238Z"/>
+    <!-- Amérique du Sud -->
+    <path class="land" d="M260 270 L282 255 306 263 328 277 342 302 340 330 329 350 322 378 309 405 300 439 284 470 270 453 266 423 251 398 243 370 238 340 243 312Z"/>
+    <!-- Europe -->
+    <path class="land" d="M437 102 L458 86 477 89 492 77 511 85 523 97 540 93 553 103 548 119 532 123 524 136 509 142 494 134 480 143 465 134 450 140 435 127Z"/>
+    <path class="land2" d="M453 137 L470 139 481 153 473 167 462 163 454 151Z"/>
+    <path class="land" d="M482 143 L498 139 508 153 502 170 492 183 484 169Z"/>
+    <path class="land" d="M511 129 L530 124 548 131 559 145 551 155 538 151 528 164 516 154Z"/>
+    <!-- Scandinavie -->
+    <path class="land" d="M475 42 L489 30 503 38 509 58 500 81 490 94 482 78 477 59Z"/>
+    <path class="land" d="M506 42 L520 36 528 52 522 75 512 88 505 72Z"/>
+    <!-- Afrique -->
+    <path class="land" d="M441 177 L468 160 495 164 521 177 537 198 530 222 518 247 507 275 492 304 479 333 462 351 448 331 441 307 427 281 421 252 411 223 420 197Z"/>
+    <path class="land2" d="M537 191 L550 184 559 194 551 204Z"/>
+    <!-- Asie -->
+    <path class="land" d="M548 94 L573 77 601 70 630 75 653 65 682 74 704 65 735 79 758 80 781 94 808 95 834 111 857 124 881 137 898 158 880 177 857 181 839 198 818 197 802 216 778 215 761 229 740 216 724 197 704 189 685 176 669 170 650 157 632 163 614 148 596 150 580 135 564 127Z"/>
+    <path class="land2" d="M570 150 L588 146 604 159 600 177 585 181 575 166Z"/>
+    <!-- India -->
+    <path class="land" d="M626 165 L652 170 667 188 657 214 647 240 637 253 626 231 618 206 613 184Z"/>
+    <!-- Indochine -->
+    <path class="land" d="M682 190 L700 185 714 202 711 226 699 247 690 233 682 214Z"/>
+    <!-- Japon -->
+    <path class="land" d="M789 174 L799 163 806 176 800 194 793 203 787 190Z"/>
+    <path class="land" d="M810 190 L817 182 821 197 814 207Z"/>
+    <!-- Indonésie -->
+    <path class="land2" d="M673 255 L701 250 724 258 735 269 712 273 690 268Z"/>
+    <path class="land2" d="M740 265 L765 262 780 271 759 278 742 274Z"/>
+    <path class="land2" d="M784 270 L807 268 820 276 801 283 785 279Z"/>
+    <path class="land2" d="M693 286 L710 281 717 294 706 304 694 298Z"/>
+    <!-- Australie -->
+    <path class="land" d="M783 326 L812 307 849 306 877 320 892 345 879 370 855 389 825 393 800 381 784 357Z"/>
+    <!-- Nouvelle-Zélande -->
+    <path class="land2" d="M912 382 L924 391 921 413 911 423 905 407Z"/>
+    <path class="land2" d="M931 426 L940 433 935 451 926 445Z"/>
+    <!-- Antarctique -->
+    <path class="land2" d="M0 485 Q200 466 400 484 T800 480 T1000 485 L1000 510H0Z"/>
+
+    <!-- Routes maritimes -->
+    <g id="routes">
+     <path class="route major" d="M782 173 Q690 75 510 111 Q390 100 160 120"/>
+     <path class="route" d="M782 173 Q720 240 655 195 Q595 130 510 111"/>
+     <path class="route major" d="M782 173 Q650 295 470 195 Q320 145 160 120"/>
+     <path class="route" d="M160 120 Q260 210 300 350 Q370 400 450 300"/>
+     <path class="route" d="M510 111 Q550 160 590 175 Q650 190 700 230"/>
+     <path class="route" d="M510 111 Q520 190 470 300 Q460 360 450 300"/>
+     <path class="route" d="M160 120 Q330 55 510 111"/>
+     <path class="route" d="M782 173 Q810 230 830 350"/>
+     <path class="route" d="M450 300 Q500 350 620 330"/>
+     <path class="route" d="M700 230 Q720 250 740 270"/>
+    </g>
+
+    <!-- Ports -->
+    <g id="ports">
+     <g class="port" data-id="1" transform="translate(786 174)"><circle r="10"/><text>1</text></g>
+     <g class="port" data-id="2" transform="translate(716 268)"><circle r="10"/><text>2</text></g>
+     <g class="port" data-id="3" transform="translate(510 111)"><circle r="10"/><text>3</text></g>
+     <g class="port" data-id="4" transform="translate(504 116)"><circle r="10"/><text>4</text></g>
+     <g class="port" data-id="5" transform="translate(516 101)"><circle r="10"/><text>5</text></g>
+     <g class="port" data-id="6" transform="translate(155 122)"><circle r="10"/><text>6</text></g>
+     <g class="port" data-id="7" transform="translate(254 151)"><circle r="10"/><text>7</text></g>
+     <g class="port" data-id="8" transform="translate(766 159)"><circle r="10"/><text>8</text></g>
+     <g class="port" data-id="9" transform="translate(593 181)"><circle r="10"/><text>9</text></g>
+     <g class="port" data-id="10" transform="translate(778 181)"><circle r="10"/><text>10</text></g>
+     <g class="port" data-id="11" transform="translate(305 407)"><circle r="10"/><text>11</text></g>
+     <g class="port" data-id="12" transform="translate(465 336)"><circle r="10"/><text>12</text></g>
+    </g>
+    <!-- Détroits -->
+    <g id="straits">
+     <g class="strait" data-strait="Malacca" transform="translate(704 270)"><circle r="5"/><text x="8" y="13">Malacca</text></g>
+     <g class="strait" data-strait="Suez" transform="translate(550 177)"><circle r="5"/><text x="8" y="-8">Suez</text></g>
+     <g class="strait" data-strait="Panama" transform="translate(246 249)"><circle r="5"/><text x="-46" y="15">Panama</text></g>
+     <g class="strait" data-strait="Gibraltar" transform="translate(430 189)"><circle r="5"/><text x="-42" y="15">Gibraltar</text></g>
+     <g class="strait" data-strait="Ormuz" transform="translate(608 190)"><circle r="5"/><text x="8" y="12">Ormuz</text></g>
+     <g class="strait" data-strait="Bosphore" transform="translate(537 150)"><circle r="5"/><text x="8" y="-8">Bosphore</text></g>
+    </g>
+   </svg>
+   <div class="map-tooltip" id="tooltip"></div>
+  </div>
+  <div class="legend">
+   <span><i style="background:#6be8f6"></i>Port mondial</span>
+   <span><i style="background:#f4bd72"></i>Détroit stratégique</span>
+   <span><i style="background:#a2e8fa"></i>Route maritime majeure</span>
+  </div>
+  <div class="map-bottom">
+   <div class="glass tabs" aria-label="Filtres cartographiques">
+    <button class="tab active" data-filter="all">Tous</button>
+    <button class="tab" data-filter="ports">Ports mondiaux</button>
+    <button class="tab" data-filter="straits">Détroits</button>
+    <button class="tab" data-filter="routes">Routes maritimes</button>
+    <button class="tab" data-filter="ships">Navires spécialisés</button>
+    <button class="tab" data-filter="illegal">Flux illicites</button>
+   </div>
+   <div class="glass map-info" id="mapInfo">
+    <h4>Explorer la carte</h4>
+    <p>Sélectionne un port ou un détroit pour afficher ses informations géographiques et économiques.</p>
+   </div>
+  </div>
+ </div>
+
+ <div class="training glass reveal">
+  <div class="training-head"><h3>◈ Mode entraînement — Localiser les ports</h3><button class="secondary" onclick="resetTraining()">Réinitialiser</button></div>
+  <p>Associe chaque nom au numéro correspondant sur la carte. Glisse une étiquette dans la zone portant son numéro.</p>
+  <div class="dragbank" id="dragBank"></div>
+  <div class="drop-list" id="dropList"></div>
+  <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:16px">
+   <button class="primary" onclick="checkTraining()">Vérifier mes réponses</button>
+   <span id="trainingResult" style="font-size:12px;color:var(--cyan)"></span>
+  </div>
+ </div>
+</section>
+
+<section id="cours">
+ <div class="section-head reveal">
+  <div class="kicker">02 — Comprendre les dynamiques</div>
+  <h2>La fiche de <span class="gradient">cours</span></h2>
+  <p>Les notions fondamentales du chapitre, organisées pour comprendre comment les mers et océans structurent la mondialisation.</p>
+ </div>
+ <div class="course-grid">
+  <article class="glass course-card reveal">
+   <div class="course-icon">🌊</div>
+   <h3>La maritimisation des échanges</h3>
+   <div class="number">≈ 90 %</div>
+   <p>Environ 90 % du commerce mondial en volume est transporté par voie maritime. Les mers et océans constituent donc les grandes artères de la mondialisation.</p>
+   <div class="tag">Coût faible</div><div class="tag">Longues distances</div><div class="tag">Régularité</div>
+   <div class="accordion"><button class="acc-btn">Pourquoi le transport maritime ? <span>＋</span></button><div class="acc-content">Le transport maritime permet d'acheminer des quantités considérables de marchandises sur de longues distances à un coût unitaire relativement faible. Il assure des liaisons régulières et repose sur des normes de sécurité et une organisation logistique internationale.</div></div>
+  </article>
+  <article class="glass course-card reveal">
+   <div class="course-icon">🌐</div>
+   <h3>L'internationalisation des échanges</h3>
+   <p>La mondialisation repose sur l'intensification des échanges de marchandises, de matières premières et de produits manufacturés entre les territoires.</p>
+   <ul>
+    <li>Les entreprises organisent leur production à l'échelle mondiale.</li>
+    <li>Les chaînes de valeur sont réparties entre plusieurs pays.</li>
+    <li>Les matières premières et produits finis circulent entre continents.</li>
+   </ul>
+   <div class="tag">Flux internationaux</div><div class="tag">Division du travail</div>
+  </article>
+  <article class="glass course-card reveal">
+   <div class="course-icon">🚢</div>
+   <h3>La révolution du transport maritime</h3>
+   <p>L'explosion des échanges s'appuie sur des évolutions techniques et logistiques majeures.</p>
+   <ul>
+    <li>Gigantisme naval : navires de capacité toujours plus importante.</li>
+    <li>Spécialisation des navires selon les marchandises.</li>
+    <li>Conteneurisation : standardisation du transport des marchandises.</li>
+    <li>Automatisation et modernisation des terminaux portuaires.</li>
+   </ul>
+   <div class="tag">Innovation</div><div class="tag">Productivité</div>
+  </article>
+  <article class="glass course-card reveal">
+   <div class="course-icon">⚓</div>
+   <h3>Les grands ports et les hubs</h3>
+   <p>Les grands ports mondiaux sont des interfaces majeures entre les espaces terrestres et maritimes.</p>
+   <ul>
+    <li>Les hubs concentrent et redistribuent les marchandises.</li>
+    <li>Ils sont connectés aux réseaux maritimes et terrestres.</li>
+    <li>Ils concentrent les activités logistiques et industrielles.</li>
+   </ul>
+   <div class="tag">Hub portuaire</div><div class="tag">Interface</div><div class="tag">Redistribution</div>
+  </article>
+  <article class="glass course-card reveal">
+   <div class="course-icon">🛢️</div>
+   <h3>La spécialisation des navires</h3>
+   <p>La flotte mondiale est composée de navires adaptés à la nature des marchandises transportées.</p>
+   <ul>
+    <li><b>Pétroliers :</b> transport de pétrole brut et de produits pétroliers.</li>
+    <li><b>Méthaniers :</b> transport de gaz naturel liquéfié (GNL).</li>
+    <li><b>Porte-conteneurs :</b> transport de conteneurs standardisés.</li>
+    <li><b>Vraquiers :</b> transport de marchandises en vrac.</li>
+   </ul>
+   <div class="tag">Spécialisation</div><div class="tag">Logistique</div>
+  </article>
+  <article class="glass course-card reveal">
+   <div class="course-icon">⚠️</div>
+   <h3>Les flux illicites</h3>
+   <p>Les routes maritimes sont aussi utilisées pour des activités illégales qui profitent de l'intensité des échanges internationaux.</p>
+   <ul>
+    <li>Trafic de stupéfiants.</li>
+    <li>Contrebande de marchandises.</li>
+    <li>Trafic d'espèces protégées et de produits interdits.</li>
+   </ul>
+   <div class="tag">Drogue</div><div class="tag">Contrebande</div><div class="tag">Contrôles</div>
+  </article>
+ </div>
+ <div class="glass" style="padding:25px;margin-top:20px">
+  <div class="kicker">À retenir</div>
+  <h3 style="font-family:Outfit;font-size:20px;margin-bottom:10px">Une mondialisation profondément maritime</h3>
+  <p style="font-size:13px;color:var(--muted);line-height:1.9">L'augmentation des échanges internationaux entraîne une dépendance croissante aux transports maritimes. Les grandes routes, les détroits et les hubs portuaires organisent les flux mondiaux. Cette maritimisation renforce cependant les inégalités entre territoires et pose des enjeux de sécurité, de contrôle et de protection des océans.</p>
+ </div>
+</section>
+
+<section id="quiz">
+ <div class="section-head reveal">
+  <div class="kicker">03 — Tester ses connaissances</div>
+  <h2>Challenge <span class="gradient">géographie</span></h2>
+  <p>15 questions pour vérifier tes connaissances sur les espaces maritimes et la mondialisation. Une explication accompagne chaque réponse.</p>
+ </div>
+ <div class="quiz-layout reveal">
+  <div class="glass quiz-card">
+   <div class="quiz-meta"><span id="qNumber">QUESTION 01 / 15</span><span id="qCategory">Fondamentaux</span></div>
+   <div class="progress"><div class="progress-fill" id="progress"></div></div>
+   <h3 class="question" id="question">Chargement...</h3>
+   <div class="answers" id="answers"></div>
+   <div class="feedback" id="feedback"></div>
+   <div class="quiz-actions">
+    <span id="qStatus" style="font-size:11px;color:var(--muted)">Choisis une réponse.</span>
+    <button class="primary" id="nextQuestion" onclick="nextQuestion()" disabled>Suivant →</button>
+   </div>
+  </div>
+  <aside class="glass quiz-side">
+   <div><div class="score-big" id="score">0/15</div><p>Score actuel</p></div>
+   <div><div class="score-big" id="percent">0%</div><p>Réussite</p></div>
+   <div><div class="score-big" id="answered">0</div><p>Réponses données</p></div>
+  </aside>
+ </div>
+</section>
+
+<section id="glossaire">
+ <div class="section-head reveal">
+  <div class="kicker">04 — Mémorisation active</div>
+  <h2>Glossaire & <span class="gradient">flashcards</span></h2>
+  <p>Clique sur chaque carte pour retourner la définition. Un moyen rapide de mémoriser le vocabulaire essentiel du chapitre.</p>
+ </div>
+ <div class="flash-grid reveal" id="flashGrid"></div>
+ <div style="text-align:center;margin-top:25px"><button class="secondary" onclick="shuffleCards()">Mélanger les cartes ↻</button></div>
+</section>
+
+<footer>
+ <div class="brand">OCEAN<span>•</span>STUDY</div>
+ <p>Cours de Terminale — Mers et Océans au cœur de la mondialisation</p>
+ <a href="#accueil" class="secondary">↑ Retour en haut</a>
+</footer>
+
+<script>
+/* PARTICULES */
+const canvas=document.getElementById('particles'),ctx=canvas.getContext('2d');
+let particles=[];
+function resizeCanvas(){
+ canvas.width=innerWidth*devicePixelRatio;
+ canvas.height=innerHeight*devicePixelRatio;
+ ctx.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0);
+}
+function initParticles(){
+ resizeCanvas();particles=[];
+ for(let i=0;i<55;i++)particles.push({x:Math.random()*innerWidth,y:Math.random()*innerHeight,r:Math.random()*2+.5,s:Math.random()*.25+.08,a:Math.random()*.35+.08});
+}
+function animateParticles(){
+ ctx.clearRect(0,0,innerWidth,innerHeight);
+ particles.forEach(p=>{
+  p.y-=p.s;if(p.y<0)p.y=innerHeight;
+  ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
+  ctx.fillStyle=`rgba(104,218,239,${p.a})`;ctx.fill();
+ });
+ requestAnimationFrame(animateParticles);
+}
+initParticles();animateParticles();addEventListener('resize',initParticles);
+
+/* REVEAL AU SCROLL */
+const observer=new IntersectionObserver(entries=>{
+ entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('visible')});
+},{threshold:.1});
+document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+
+/* DONNEES PORTUAIRES */
+const ports={
+ 1:{name:"Shanghai",country:"Chine",type:"Hub mondial de conteneurs",flow:"Produits manufacturés, conteneurs, exportations industrielles.",special:"Porte-conteneurs",desc:"Shanghai est l'un des principaux ports mondiaux. Il constitue une interface majeure entre la puissance productive chinoise et les marchés internationaux."},
+ 2:{name:"Singapour",country:"Singapour",type:"Hub de transbordement",flow:"Conteneurs, hydrocarbures et redistribution régionale.",special:"Porte-conteneurs et pétroliers",desc:"Situé à proximité du détroit de Malacca, Singapour occupe une position stratégique sur les routes reliant l'Europe et l'Asie orientale."},
+ 3:{name:"Rotterdam",country:"Pays-Bas",type:"Grand hub européen",flow:"Conteneurs, produits énergétiques, vrac et marchandises industrielles.",special:"Conteneurs, pétroliers et vraquiers",desc:"Rotterdam est un grand port de la façade maritime nord-européenne, connecté à l'arrière-pays par les voies fluviales, ferroviaires et routières."},
+ 4:{name:"Anvers",country:"Belgique",type:"Hub portuaire et industriel",flow:"Conteneurs, produits chimiques, marchandises diverses.",special:"Conteneurs et navires spécialisés",desc:"Anvers est intégré au système portuaire de la rangée nord-européenne et possède d'importantes activités logistiques et industrielles."},
+ 5:{name:"Hambourg",country:"Allemagne",type:"Port commercial majeur",flow:"Conteneurs, produits manufacturés et marchandises industrielles.",special:"Porte-conteneurs",desc:"Hambourg est un grand port allemand relié à l'Europe centrale par des réseaux de transport terrestres."},
+ 6:{name:"Los Angeles / Long Beach",country:"États-Unis",type:"Hub majeur du Pacifique",flow:"Conteneurs et produits manufacturés, notamment en provenance d'Asie.",special:"Porte-conteneurs",desc:"Cet ensemble portuaire constitue une porte d'entrée essentielle des marchandises asiatiques sur le marché nord-américain."},
+ 7:{name:"New York / New Jersey",country:"États-Unis",type:"Hub de la façade atlantique",flow:"Conteneurs, marchandises diverses et produits industriels.",special:"Porte-conteneurs",desc:"Ce complexe portuaire dessert une grande métropole mondiale et son vaste arrière-pays économique."},
+ 8:{name:"Busan",country:"Corée du Sud",type:"Hub de conteneurs asiatique",flow:"Conteneurs, exportations industrielles et transbordement.",special:"Porte-conteneurs",desc:"Busan est un port essentiel de la puissance commerciale et industrielle sud-coréenne."},
+ 9:{name:"Dubaï (Jebel Ali)",country:"Émirats arabes unis",type:"Hub de redistribution régional",flow:"Conteneurs, hydrocarbures et marchandises diverses.",special:"Porte-conteneurs et pétroliers",desc:"Jebel Ali est un hub majeur du Moyen-Orient, situé sur les grandes routes commerciales reliant l'Europe, l'Asie et l'Afrique."},
+ 10:{name:"Hong Kong",country:"Chine",type:"Hub commercial international",flow:"Conteneurs, marchandises manufacturées et échanges régionaux.",special:"Porte-conteneurs",desc:"Hong Kong est un port historique du commerce international, étroitement intégré aux réseaux économiques de l'Asie orientale."},
+ 11:{name:"Santos",country:"Brésil",type:"Grand port d'exportation",flow:"Produits agricoles, minerais, conteneurs et matières premières.",special:"Vraquiers et porte-conteneurs",desc:"Santos est un port majeur de l'Amérique du Sud, notamment pour l'exportation des productions agricoles brésiliennes."},
+ 12:{name:"Durban",country:"Afrique du Sud",type:"Hub régional africain",flow:"Conteneurs, marchandises diverses et produits industriels.",special:"Porte-conteneurs",desc:"Durban est un grand port de l'Afrique australe et une porte d'accès importante aux échanges de la région."}
+};
+const straits={
+ Malacca:"Détroit entre la péninsule Malaise et Sumatra. Passage essentiel des échanges entre l'océan Indien et l'Asie orientale.",
+ Suez:"Canal et passage stratégique en Égypte reliant la mer Méditerranée à la mer Rouge. Il évite le contournement de l'Afrique.",
+ Panama:"Canal d'Amérique centrale reliant l'océan Atlantique à l'océan Pacifique.",
+ Gibraltar:"Détroit entre l'Espagne et le Maroc reliant la Méditerranée à l'océan Atlantique.",
+ Ormuz:"Détroit situé entre l'Iran et la péninsule Arabique. Passage stratégique pour les exportations d'hydrocarbures du Golfe.",
+ Bosphore:"Détroit turc reliant la mer Noire à la mer de Marmara, puis à la Méditerranée via les Dardanelles."
+};
+const tooltip=document.getElementById('tooltip');
+const mapViewport=document.getElementById('mapViewport');
+function showPort(id,el){
+ const p=ports[id];if(!p)return;
+ document.querySelectorAll('.port').forEach(x=>x.classList.remove('selected'));
+ el.classList.add('selected');
+ document.getElementById('mapInfo').innerHTML=`<h4>${p.name} · ${p.country}</h4><p><b>${p.type}</b><br>${p.desc}<br><br><b>Flux :</b> ${p.flow}<br><b>Spécialisation :</b> ${p.special}</p>`;
+ tooltip.innerHTML=`<strong>${p.name}</strong><span>${p.country} · ${p.type}</span><span>${p.flow}</span>`;
+ tooltip.style.display='block';
+ const rect=el.getBoundingClientRect(),parent=mapViewport.getBoundingClientRect();
+ tooltip.style.left=Math.max(5,Math.min(parent.width-275,rect.left-parent.left+12))+'px';
+ tooltip.style.top=Math.max(5,Math.min(parent.height-120,rect.top-parent.top-15))+'px';
+}
+document.querySelectorAll('.port').forEach(el=>{
+ el.addEventListener('click',()=>showPort(el.dataset.id,el));
+ el.addEventListener('mouseenter',()=>showPort(el.dataset.id,el));
+ el.addEventListener('mouseleave',()=>tooltip.style.display='none');
+});
+document.querySelectorAll('.strait').forEach(el=>{
+ el.addEventListener('click',()=>{
+  const n=el.dataset.strait;
+  document.getElementById('mapInfo').innerHTML=`<h4>Détroit stratégique : ${n}</h4><p>${straits[n]}<br><br><b>Enjeu :</b> passage étroit où se concentrent des flux commerciaux importants. Sa sécurisation est essentielle au fonctionnement des échanges mondiaux.</p>`;
+ });
+});
+let routesVisible=true;
+function toggleRoutes(){routesVisible=!routesVisible;document.getElementById('routes').style.display=routesVisible?'':'none'}
+const tabs=document.querySelectorAll('.tab');
+tabs.forEach(t=>t.addEventListener('click',()=>{
+ tabs.forEach(x=>x.classList.remove('active'));t.classList.add('active');
+ const f=t.dataset.filter;
+ document.querySelectorAll('.port').forEach(p=>p.style.opacity=(f==='all'||f==='ports'||f==='ships')?1:.12);
+ document.querySelectorAll('.strait').forEach(p=>p.style.opacity=(f==='all'||f==='straits')?1:.08);
+ document.getElementById('routes').style.opacity=(f==='all'||f==='routes')?1:.08;
+ let info={
+  all:"Tous les éléments cartographiques sont affichés.",
+  ports:"Les principaux hubs portuaires sont mis en évidence. Clique sur un numéro pour consulter sa fiche.",
+  straits:"Les détroits stratégiques sont mis en évidence. Ils concentrent des flux majeurs et constituent des points de passage sensibles.",
+  routes:"Les grandes routes maritimes reliant les façades économiques mondiales sont mises en évidence.",
+  ships:"Les ports sont affichés. Les porte-conteneurs, pétroliers et méthaniers correspondent à des spécialisations différentes.",
+  illegal:"Les flux illicites empruntent parfois les grandes routes commerciales. La carte ne localise pas de trajets criminels précis : elle rappelle les enjeux de contrôle et de surveillance."
+ };
+ document.getElementById('mapInfo').innerHTML=`<h4>${t.textContent}</h4><p>${info[f]}</p>`;
+}));
+
+/* MODE ENTRAINEMENT */
+const trainingNames=["Shanghai","Singapour","Rotterdam","Anvers","Hambourg","Los Angeles","New York","Busan","Dubaï","Hong Kong","Santos","Durban"];
+let placements={};
+function resetTraining(){
+ placements={};
+ const bank=document.getElementById('dragBank'),list=document.getElementById('dropList');
+ bank.innerHTML='';list.innerHTML='';
+ const shuffled=[...trainingNames].sort(()=>Math.random()-.5);
+ shuffled.forEach((name,i)=>{
+  const el=document.createElement('div');el.className='drag-label';el.textContent=name;el.draggable=true;el.dataset.name=name;
+  el.addEventListener('dragstart',e=>e.dataTransfer.setData('text/plain',name));
+  bank.appendChild(el);
+ });
+ trainingNames.forEach((name,i)=>{
+  const slot=document.createElement('div');slot.className='drop-slot';slot.dataset.id=i+1;
+  slot.textContent=`N° ${i+1} · Déposer`;
+  slot.addEventListener('dragover',e=>{e.preventDefault();slot.classList.add('over')});
+  slot.addEventListener('dragleave',()=>slot.classList.remove('over'));
+  slot.addEventListener('drop',e=>{
+   e.preventDefault();slot.classList.remove('over');
+   const n=e.dataTransfer.getData('text/plain');
+   if(n){placements[i+1]=n;slot.textContent=`${i+1} · ${n}`;slot.dataset.answer=n;updateBank()}
+  });
+  list.appendChild(slot);
+ });
+ document.getElementById('trainingResult').textContent='';
+}
+function updateBank(){
+ document.querySelectorAll('.drag-label').forEach(el=>{
+  el.classList.toggle('used',Object.values(placements).includes(el.dataset.name));
+ });
+}
+function checkTraining(){
+ let score=0;
+ document.querySelectorAll('.drop-slot').forEach(slot=>{
+  const id=Number(slot.dataset.id),answer=placements[id];
+  slot.classList.remove('correct','wrong');
+  if(answer===trainingNames[id-1]){score++;slot.classList.add('correct')}
+  else slot.classList.add('wrong');
+ });
+ document.getElementById('trainingResult').textContent=`Résultat : ${score}/12 — ${score===12?'Excellent !':score>=8?'Très bon travail !':'Continue tes révisions !'}`;
+}
+resetTraining();
+
+/* QCM */
+const questions=[
+ {c:"Chiffre clé",q:"Quelle part approximative du commerce mondial en volume est transportée par voie maritime ?",a:["30 %","50 %","90 %","100 %"],ok:2,e:"Environ 90 % du commerce mondial en volume est transporté par voie maritime. Les océans sont essentiels à la mondialisation."},
+ {c:"Définition",q:"Qu'appelle-t-on la maritimisation ?",a:["La diminution des échanges","La place croissante des mers dans les échanges mondiaux","La disparition des ports","Le développement du tourisme uniquement"],ok:1,e:"La maritimisation désigne l'importance croissante des espaces maritimes dans l'économie et les échanges mondiaux."},
+ {c:"Ports mondiaux",q:"Dans quel pays se situe le port de Shanghai ?",a:["Japon","Corée du Sud","Chine","Singapour"],ok:2,e:"Shanghai se trouve en Chine et constitue l'un des plus grands hubs portuaires mondiaux."},
+ {c:"Définition",q:"Qu'est-ce qu'un hub portuaire ?",a:["Un port de pêche uniquement","Un port de concentration et de redistribution des flux","Un détroit naturel","Un navire spécialisé"],ok:1,e:"Un hub concentre des marchandises et les redistribue vers d'autres ports ou territoires."},
+ {c:"Routes maritimes",q:"Quel détroit relie l'océan Indien à l'Asie orientale ?",a:["Gibraltar","Malacca","Bosphore","Panama"],ok:1,e:"Le détroit de Malacca se situe entre la péninsule Malaise et l'île de Sumatra."},
+ {c:"Navires",q:"Quel navire transporte principalement du pétrole brut ?",a:["Méthanier","Porte-conteneurs","Pétrolier","Vraquier"],ok:2,e:"Le pétrolier est spécialisé dans le transport des hydrocarbures liquides."},
+ {c:"Navires",q:"À quoi sert un méthanier ?",a:["Transporter du gaz naturel liquéfié","Transporter des voitures","Transporter des conteneurs","Transporter des minerais"],ok:0,e:"Les méthaniers transportent du gaz naturel liquéfié (GNL) à très basse température."},
+ {c:"Géographie",q:"Dans quel pays se trouve Rotterdam ?",a:["Allemagne","Belgique","Pays-Bas","Danemark"],ok:2,e:"Rotterdam est situé aux Pays-Bas, sur la façade maritime nord-européenne."},
+ {c:"Routes maritimes",q:"Quel canal permet d'éviter le contournement de l'Afrique ?",a:["Panama","Suez","Corinthe","Kiel"],ok:1,e:"Le canal de Suez relie la Méditerranée à la mer Rouge et raccourcit les liaisons Europe-Asie."},
+ {c:"Géographie",q:"Quel port est situé au Brésil ?",a:["Durban","Santos","Busan","Hambourg"],ok:1,e:"Santos est un grand port brésilien, notamment tourné vers l'exportation des produits agricoles et des matières premières."},
+ {c:"Technologie",q:"Que désigne la conteneurisation ?",a:["La suppression des ports","Le transport de marchandises dans des conteneurs standardisés","La navigation sans équipage","Le transport uniquement de pétrole"],ok:1,e:"La conteneurisation standardise les unités de transport et facilite le passage entre navires, trains et camions."},
+ {c:"Détroits",q:"Quel détroit est particulièrement stratégique pour les exportations d'hydrocarbures du Golfe ?",a:["Ormuz","Gibraltar","Bosphore","Pas-de-Calais"],ok:0,e:"Le détroit d'Ormuz est un passage stratégique entre le golfe Persique et le golfe d'Oman."},
+ {c:"Flux illicites",q:"Lequel de ces exemples constitue un flux illicite ?",a:["Exportation de céréales","Transport de conteneurs déclaré","Trafic de stupéfiants","Importation légale de machines"],ok:2,e:"Le trafic de stupéfiants et la contrebande sont des exemples de flux illicites pouvant emprunter les réseaux maritimes."},
+ {c:"Ports mondiaux",q:"Quel port se trouve en Afrique du Sud ?",a:["Durban","Anvers","Hong Kong","New York"],ok:0,e:"Durban est un grand port d'Afrique australe et une interface commerciale importante."},
+ {c:"Économie",q:"Pourquoi les entreprises utilisent-elles le transport maritime ?",a:["Parce qu'il est toujours le plus rapide","Parce qu'il transporte de grands volumes à coût relativement faible","Parce qu'il ne nécessite aucun port","Parce qu'il évite toutes les frontières"],ok:1,e:"Le transport maritime est particulièrement adapté aux longues distances et aux volumes considérables, avec un coût unitaire relativement faible."}
+];
+let qi=0,score=0,answeredCount=0,locked=false;
+function renderQuestion(){
+ const q=questions[qi];locked=false;
+ document.getElementById('qNumber').textContent=`QUESTION ${String(qi+1).padStart(2,'0')} / ${questions.length}`;
+ document.getElementById('qCategory').textContent=q.c;
+ document.getElementById('question').textContent=q.q;
+ document.getElementById('progress').style.width=(qi/questions.length*100)+'%';
+ document.getElementById('feedback').className='feedback';
+ document.getElementById('nextQuestion').disabled=true;
+ document.getElementById('nextQuestion').textContent=qi===questions.length-1?'Voir le résultat →':'Suivant →';
+ document.getElementById('qStatus').textContent='Choisis une réponse.';
+ const answers=document.getElementById('answers');answers.innerHTML='';
+ q.a.forEach((answer,i)=>{
+  const b=document.createElement('button');b.className='answer';
+  b.innerHTML=`<b style="color:var(--cyan);margin-right:12px">${String.fromCharCode(65+i)}</b>${answer}`;
+  b.addEventListener('click',()=>selectAnswer(i));answers.appendChild(b);
+ });
+ updateStats();
+}
+function selectAnswer(i){
+ if(locked)return;locked=true;
+ const q=questions[qi],buttons=[...document.querySelectorAll('.answer')];
+ answeredCount++;
+ buttons.forEach((b,j)=>{
+  b.disabled=true;
+  if(j===q.ok)b.classList.add('correct');
+  if(j===i&&i!==q.ok)b.classList.add('incorrect');
+ });
+ const good=i===q.ok;if(good)score++;
+ const feedback=document.getElementById('feedback');
+ feedback.innerHTML=`<strong>${good?'✓ Bonne réponse !':'✕ Pas tout à fait.'}</strong><br>${q.e}`;
+ feedback.classList.add('show');
+ document.getElementById('qStatus').textContent=good?'Réponse correcte':'Réponse incorrecte';
+ document.getElementById('nextQuestion').disabled=false;
+ updateStats();
+}
+function updateStats(){
+ document.getElementById('score').textContent=`${score}/${questions.length}`;
+ document.getElementById('percent').textContent=Math.round(score/questions.length*100)+'%';
+ document.getElementById('answered').textContent=answeredCount;
+}
+function nextQuestion(){
+ if(!locked)return;
+ if(qi===questions.length-1){
+  document.getElementById('question').textContent=`Quiz terminé ! ${score}/${questions.length}`;
+  document.getElementById('answers').innerHTML=`<p style="color:var(--muted);line-height:1.8">Tu as obtenu ${Math.round(score/questions.length*100)} % de réussite.<br>${score>=13?'Excellent niveau ! Tu maîtrises très bien le chapitre.':score>=9?'Bon travail ! Quelques notions restent à consolider.':'Reprends la fiche de cours et retente le quiz.'}</p><button class="primary" onclick="restartQuiz()">Recommencer ↻</button>`;
+  document.getElementById('feedback').classList.remove('show');
+  document.getElementById('nextQuestion').disabled=true;
+  document.getElementById('progress').style.width='100%';
+  return;
+ }
+ qi++;renderQuestion();
+}
+function restartQuiz(){qi=0;score=0;answeredCount=0;renderQuestion()}
+renderQuestion();
+
+/* FLASHCARDS */
+const terms=[
+ ["Maritimisation","Importance croissante des mers et des océans dans les échanges économiques mondiaux."],
+ ["Hub portuaire","Grand port qui concentre les flux de marchandises et les redistribue vers d'autres destinations."],
+ ["Conteneurisation","Système de transport utilisant des conteneurs standardisés pour faciliter le transport multimodal."],
+ ["Littoralisation","Concentration des populations et des activités économiques sur les littoraux."],
+ ["Détroit stratégique","Passage maritime étroit dont le contrôle ou la sécurisation est essentiel aux échanges internationaux."],
+ ["Flux illicite","Circulation clandestine ou illégale de marchandises, comme les stupéfiants ou les produits de contrebande."],
+ ["Gigantisme naval","Augmentation de la taille et de la capacité des navires pour transporter davantage de marchandises."],
+ ["Pétrolier","Navire spécialisé dans le transport de pétrole et de produits pétroliers."],
+ ["Méthanier","Navire conçu pour transporter du gaz naturel liquéfié."],
+ ["Porte-conteneurs","Navire destiné au transport de conteneurs standardisés."],
+ ["Façade maritime","Littoral regroupant plusieurs ports importants et connecté aux grands réseaux d'échanges."],
+ ["Vraquier","Navire transportant des marchandises solides en vrac, comme les céréales ou les minerais."]
+];
+function createFlashcards(){
+ const grid=document.getElementById('flashGrid');grid.innerHTML='';
+ terms.forEach(([term,definition])=>{
+  const card=document.createElement('div');card.className='flashcard';card.tabIndex=0;
+  card.innerHTML=`<div class="flash-inner"><div class="flash-face"><strong>${term}</strong><small>Cliquer pour retourner ↻</small></div><div class="flash-face back"><strong>${term}</strong><p>${definition}</p><small>Définition</small></div></div>`;
+  card.addEventListener('click',()=>card.classList.toggle('flipped'));
+  card.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();card.classList.toggle('flipped')}});
+  grid.appendChild(card);
+ });
+}
+function shuffleCards(){terms.sort(()=>Math.random()-.5);createFlashcards()}
+createFlashcards();
+
+/* ACCORDEONS */
+document.querySelectorAll('.acc-btn').forEach(btn=>{
+ btn.addEventListener('click',()=>{
+  const content=btn.nextElementSibling;
+  content.classList.toggle('open');
+  btn.querySelector('span').textContent=content.classList.contains('open')?'－':'＋';
+ });
+});
+</script>
+</body>
+</html>
